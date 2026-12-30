@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Portau table</title>
+<link rel="stylesheet" href="table.css">
+<body>
+<header>
+  <button id="new">New match</button>
+  <button id="edit">Set the table</button>
+  <button id="undo">Undo</button>
+  <span class="gap"></span>
+  <label>Opponent <select id="rival"><option value="ai">Best AI</option><option value="house">Website House</option><option value="me">I enter their moves</option></select></label>
+  <label>New cards <select id="draws"><option value="deck">Shuffled deck</option><option value="me">I enter them</option></select></label>
+  <label>Rules <select id="rules"><option value="game">In game</option><option value="keep">In game, a steal keeps your turn</option><option value="website">Website</option></select></label>
+</header>
+<main>
+  <section id="table" aria-label="Table">
+    <div class="side them"><div class="who"><b id="score1">0</b><span id="name1">Opponent</span><small id="trades1"></small></div><div class="hand" id="hand1"></div></div>
+    <div id="boardwrap"><svg id="arcs" aria-hidden="true"></svg><div id="board"></div></div>
+    <div class="side you"><div class="who"><b id="score0">0</b><span>You</span><small id="trades0"></small></div><div class="hand" id="hand0"></div>
+      <div class="drops"><button id="trade" disabled>Trade it for 1 point</button><button id="discard" disabled>Discard hand</button></div></div>
+    <p id="say" role="status"></p>
+    <div id="picker" hidden><p id="pickword"></p><div class="kinds"></div></div>
+  </section>
+  <aside>
+    <label class="switch"><input type="checkbox" id="hints" checked> Show the best move</label>
+    <div id="advice">
+      <p id="chance"></p><p id="why"></p>
+      <ol id="moves"></ol>
+      <label class="expects">Plan for <select id="expects"><option value="strong">a strong opponent</option><option value="game">opponents in Warframe</option><option value="house">the website House's habits</option></select></label>
+    </div>
+  </aside>
+</main>
+<dialog id="setup" aria-labelledby="setuptitle">
+  <h2 id="setuptitle">Set the table</h2>
+  <p>Click a slot once for its card, twice for a Joker. For the hands, type the cards or click them: <kbd>A</kbd> <kbd>2</kbd> to <kbd>9</kbd>, <kbd>0</kbd> for 10, <kbd>J</kbd> <kbd>Q</kbd> <kbd>K</kbd>, <kbd>W</kbd> for a Joker.</p>
+  <div id="sboard"></div>
+  <div class="shands"><div><h3>Opponent's hand</h3><div class="spots" data-p="1"></div></div><div><h3>Your hand</h3><div class="spots" data-p="0"></div></div></div>
+  <div class="kinds" id="skinds"></div>
+  <div class="numbers">
+    <label>Your score <input id="s0" type="number" min="0" max="99"></label><label>Their score <input id="s1" type="number" min="0" max="99"></label>
+    <label>Your trades left <input id="t0" type="number" min="0" max="4"></label><label>Their trades left <input id="t1" type="number" min="0" max="4"></label>
+    <label>Next turn <select id="sturn"><option value="0">You</option><option value="1">Opponent</option></select></label>
+  </div>
+  <p id="wrong" role="alert"></p>
+  <div class="foot"><button id="sclear">Clear</button><span class="gap"></span><button id="scancel">Cancel</button><button id="sgo" class="main">Start from here</button></div>
+</dialog>
+<script src="table.js"></script>
+</body>
+</html>
